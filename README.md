@@ -82,7 +82,7 @@ A modern, professional music website with authentication, file upload capabiliti
    npm run dev
    ```
 
-The backend will run on `http://localhost:3001`
+The backend will run on `http://localhost:3002` (default in this repo)
 
 ### Frontend Setup
 
@@ -96,7 +96,14 @@ The backend will run on `http://localhost:3001`
    npm install
    ```
 
-3. **Start the development server:**
+3. **Configure API base (optional):**
+   Create a `.env` file in `Front-end/` and set:
+   
+   ```env
+   VITE_API_BASE_URL=http://localhost:3002
+   ```
+
+4. **Start the development server:**
    ```bash
    npm run dev
    ```

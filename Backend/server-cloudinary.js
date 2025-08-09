@@ -256,7 +256,21 @@ app.get('/api/songs', async (req, res) => {
   try {
     const connection = await pool.getConnection();
     const [songs] = await connection.execute(`
-      SELECT * FROM songs ORDER BY uploaded_at DESC
+      SELECT 
+        id,
+        title,
+        artist,
+        filename,
+        original_name AS originalName,
+        size,
+        mimetype,
+        uploaded_by AS uploadedBy,
+        uploaded_at AS uploadedAt,
+        url,
+        duration,
+        cloudinary_id AS cloudinaryId
+      FROM songs
+      ORDER BY uploaded_at DESC
     `);
     connection.release();
 
